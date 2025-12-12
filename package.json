@@ -1,5 +1,5 @@
 {
-  "name": "renewhelper",
+  "name": "oldfish",
   "version": "1.3.5",
   "description": "A serverless service lifecycle manager on Cloudflare Workers",
   "main": "_worker.js",

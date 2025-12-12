@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker: RenewHelper (v1.3.5)
+ * Cloudflare Worker: OLDFish (v1.3.5)
  * Author: LOSTFREE
  * Features: Multi-Channel Notify, Import/Export, Channel Test, Bilingual UI, Precise ICS Alarm
  * added: sort, filter v1.3.4
@@ -609,7 +609,7 @@ const Notifier = {
       const r = await fetch(
         `${server}/${c.key}/${encodeURIComponent(title)}/${encodeURIComponent(
           body
-        )}?group=RenewHelper`
+        )}?group=OLDFish`
       );
       return r.ok ? "OK" : "FAIL";
     },
@@ -769,7 +769,7 @@ const I18N = {
     left: "剩 %s 天",
     checkLog: "[CHECK] %s | %s",
     thres: "(阈值: %s)",
-    pushTitle: "RenewHelper 报告",
+    pushTitle: "OLDFish 报告",
     secDis: "🚫 服务已禁用",
     secRen: "🔄 服务已续期",
     secAle: "⏳ 服务即将到期",
@@ -794,7 +794,7 @@ const I18N = {
     left: "Left %sd",
     checkLog: "[CHECK] %s | %s",
     thres: "(Thres: %s)",
-    pushTitle: "RenewHelper Report",
+    pushTitle: "OLDFish Report",
     secDis: "🚫 Services Disabled",
     secRen: "🔄 Services Renewed",
     secAle: "⏳ Expiring Soon",
@@ -1251,7 +1251,7 @@ app.get(
     return new Response(JSON.stringify(exportData, null, 2), {
       headers: {
         "Content-Type": "application/json",
-        "Content-Disposition": `attachment; filename="RenewHelper_Backup_${new Date().toISOString().split("T")[0]
+        "Content-Disposition": `attachment; filename="OLDFish_Backup_${new Date().toISOString().split("T")[0]
           }.json"`,
       },
     });
@@ -1293,7 +1293,7 @@ app.post(
       if (!Notifier.adapters[channel]) return error("INVALID_CHANNEL");
       const res = await Notifier.adapters[channel](
         config,
-        "RenewHelper Test",
+        "OLDFish Test",
         `Test message for channel: ${channel}`
       );
       return res === "OK"
@@ -1355,9 +1355,9 @@ app.get("/api/calendar.ics", async (req, env, url) => {
   const parts = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//RenewHelper//Calendar//EN",
+    "PRODID:-//OLDFish//Calendar//EN",
     "METHOD:PUBLISH",
-    "X-WR-CALNAME:RenewHelper",
+    "X-WR-CALNAME:OLDFish",
     "REFRESH-INTERVAL;VALUE=DURATION:P1D",
     "CALSCALE:GREGORIAN",
     `X-WR-TIMEZONE:${userTz}`,
@@ -1449,7 +1449,7 @@ const HTML = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RenewHelper ${APP_VERSION}</title>
+    <title>OLDFish ${APP_VERSION}</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Cdefs%3E%3ClinearGradient id='c1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%232563eb'/%3E%3Cstop offset='100%25' style='stop-color:%2322d3ee'/%3E%3C/linearGradient%3E%3ClinearGradient id='h1' x1='108.5' y1='7.8' x2='122.4' y2='21.7' gradientTransform='matrix(0,0.433,-2.309,0,99.8,-0.06)' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' style='stop-color:%232563eb'/%3E%3Cstop offset='100%25' style='stop-color:%2322d3ee'/%3E%3C/linearGradient%3E%3ClinearGradient id='b1' x1='30.4' y1='54.5' x2='30.4' y2='14.8' gradientTransform='scale(0.694,1.441)' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' style='stop-color:%2326afe1;stop-opacity:1'/%3E%3Cstop offset='1' style='stop-color:%23ee5a22;stop-opacity:0.7'/%3E%3C/linearGradient%3E%3ClinearGradient id='b2' xlink:href='%23b1' x1='16' y1='47.2' x2='71.3' y2='47.2' gradientUnits='userSpaceOnUse'/%3E%3Cfilter id='f1' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur in='SourceGraphic' stdDeviation='1.5' result='blur'/%3E%3CfeMerge%3E%3CfeMergeNode in='blur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M50 5 L93 30 V70 L50 95 L7 70 V30 Z' stroke='url(%23c1)' stroke-width='4' fill='none' filter='url(%23f1)' stroke-linejoin='round'/%3E%3Cpath d='M7 30 L30 50 M93 30 L70 50 M7 70 L30 50 M93 70 L70 50' stroke='url(%23c1)' stroke-width='1' opacity='0.3'/%3E%3Cg filter='url(%23f1)'%3E%3Ccircle cx='50' cy='50' r='38' stroke='url(%23c1)' stroke-width='1' opacity='0.2' stroke-dasharray='3 3'/%3E%3Ccircle cx='50' cy='50' r='26' stroke='url(%23c1)' stroke-width='3' fill='none'/%3E%3Cpath d='M50 18 V24 M82 50 H76 M50 82 V76 M18 50 H24 M72 28 L67 33 M72 72 L67 67 M28 72 L33 67 M28 28 L33 33' stroke='url(%23c1)' stroke-width='4' stroke-linecap='round'/%3E%3C/g%3E%3Cg filter='url(%23f1)'%3E%3Ccircle cx='50' cy='50' r='5' fill='url(%23c1)'/%3E%3Cpath d='M50 50 L47 20 L50 18 L53 20 Z' fill='url(%23c1)'/%3E%3Cpath d='M47 20 L50 12 L53 20 L50 18 Z' fill='white'/%3E%3Cpath d='m 49.8,49.9 30,-3 2,3 -2,3 z' style='fill:url(%23h1)'/%3E%3Cpath d='M 45.1,22 C 58.7,24.2 68.3,37.4 66.1,51 63.9,64.7 50.7,74.2 37,72 30.2,71 23.9,67 20,61.2' style='fill:none;stroke:url(%23b2);stroke-width:9.75;stroke-linecap:butt' transform='matrix(-0.122,0.691,-0.691,-0.122,87.8,27.7)'/%3E%3C/g%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com/3.4.1"></script>
     <script>
@@ -1674,46 +1674,21 @@ const HTML = `<!DOCTYPE html>
                     <div class="flex items-center gap-5 self-start lg:self-center">
                         
                     <div class="relative w-14 h-14 shrink-0 drop-shadow-md">
-                    <svg width="56" height="56" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                        <defs>
-                            <linearGradient id="cGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2563eb"/><stop offset="100%" style="stop-color:#22d3ee"/></linearGradient>
-                            <linearGradient id="hGrad" x1="108.5" y1="7.8" x2="122.4" y2="21.7" gradientTransform="matrix(0,0.433,-2.309,0,99.8,-0.06)" gradientUnits="userSpaceOnUse"><stop offset="0%" style="stop-color:#2563eb"/><stop offset="100%" style="stop-color:#22d3ee"/></linearGradient>
-                            <linearGradient id="bGradBase" x1="30.4" y1="54.5" x2="30.4" y2="14.8" gradientTransform="scale(0.694,1.441)" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:#26afe1;stop-opacity:1"/><stop offset="1" style="stop-color:#ee5a22;stop-opacity:0.7"/></linearGradient>
-                            <linearGradient id="bGrad" xlink:href="#bGradBase" x1="16" y1="47.2" x2="71.3" y2="47.2" gradientUnits="userSpaceOnUse"/>
-                            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-                        </defs>
-                        
-                        <path class="anim-breathe" d="M50 5 L93 30 V70 L50 95 L7 70 V30 Z" stroke="url(#cGrad)" stroke-width="4" fill="none" filter="url(#glow)" stroke-linejoin="round"/>
-                        <path d="M7 30 L30 50 M93 30 L70 50 M7 70 L30 50 M93 70 L70 50" stroke="url(#cGrad)" stroke-width="1" opacity="0.3"/>
-                        
-                        <g class="anim-spin" filter="url(#glow)">
-                            <circle cx="50" cy="50" r="38" stroke="url(#cGrad)" stroke-width="1" opacity="0.2" stroke-dasharray="3 3"/>
-                            <circle cx="50" cy="50" r="26" stroke="url(#cGrad)" stroke-width="3" fill="none"/>
-                            <path d="M50 18 V24 M82 50 H76 M50 82 V76 M18 50 H24 M72 28 L67 33 M72 72 L67 67 M28 72 L33 67 M28 28 L33 33" stroke="url(#cGrad)" stroke-width="4" stroke-linecap="round"/>
-                        </g>
-                        
-                        <g filter="url(#glow)">
-                            <circle cx="50" cy="50" r="5" fill="url(#cGrad)"/>
-                            <path d="M50 50 L47 20 L50 18 L53 20 Z" fill="url(#cGrad)"/>
-                            <path d="M47 20 L50 12 L53 20 L50 18 Z" fill="white"/>
-                            <path d="m 49.8,49.9 30,-3 2,3 -2,3 z" style="fill:url(#hGrad)"/>
-                            <path class="anim-breathe" d="M 45.1,22 C 58.7,24.2 68.3,37.4 66.1,51 63.9,64.7 50.7,74.2 37,72 30.2,71 23.9,67 20,61.2" style="fill:none;stroke:url(#bGrad);stroke-width:9.75;stroke-linecap:butt" transform="matrix(-0.122,0.691,-0.691,-0.122,87.8,27.7)"/>
-                        </g>
-                    </svg>
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alaska" class="w-full h-full drop-shadow-lg rounded-full" alt="Alaska Avatar" />
                 </div>
                         <div class="flex flex-col">
                             <div class="flex items-baseline flex-wrap gap-x-3 gap-y-1">
-                                <h1 class="text-4xl font-black tracking-tighter text-textMain">RenewHelper</h1>
+                                <h1 class="text-4xl font-black tracking-tighter text-textMain">OLDFish</h1>
                                 <span class="text-2xl text-slate-300 font-light hidden sm:inline-block">|</span>
-                                <span class="text-2xl font-bold text-blue-600 tracking-wider" style="font-family: 'Microsoft YaHei', sans-serif;">时序·守望</span>
+                                <span class="text-2xl font-bold text-blue-600 tracking-wider" style="font-family: 'Microsoft YaHei', sans-serif;">老鱼最帅</span>
                                 <div class="sys-beat-container ml-1 pl-3 border-l border-slate-300 self-center" title="SYSTEM ONLINE" style="height: 20px">
                                     <div class="sys-beat-bar" style="animation-delay:0s"></div><div class="sys-beat-bar" style="animation-delay:0.15s"></div><div class="sys-beat-bar" style="animation-delay:0.3s"></div>
                                 </div>
                             </div>
                             <div class="flex items-center mt-1 flex-wrap gap-2">
-                                <p class="text-[10px] text-gray-400 font-mono tracking-[0.15em] uppercase whitespace-nowrap">Service Lifecycle Management</p>
+                                <p class="text-[10px] text-gray-400 font-mono tracking-[0.15em] uppercase whitespace-nowrap">Everlasting love to fulfill you</p>
                                 <span class="text-[10px] text-blue-400 font-bold font-mono">///</span>
-                                <p class="text-[10px] text-gray-500 font-bold tracking-[0.1em] whitespace-nowrap" style="font-family: 'Microsoft YaHei', sans-serif;">分布式云资产全周期托管中枢</p>
+                                <p class="text-[10px] text-gray-500 font-bold tracking-[0.1em] whitespace-nowrap" style="font-family: 'Microsoft YaHei', sans-serif;">不提醒你会死，你个智障懒鬼</p>
                             </div>
                         </div>
                     </div>
@@ -1875,8 +1850,7 @@ const HTML = `<!DOCTYPE html>
 
                 <div class="mt-8 py-6 text-center border-t border-slate-200/60">
                     <p class="text-[10px] text-gray-400 font-mono tracking-[0.2em] uppercase flex justify-center items-center gap-1">
-                        &copy; 2025 <a href="https://github.com/ieax/renewhelper" target="_blank" class="font-bold text-slate-600 hover:text-blue-600 transition-colors border-b border-dashed border-slate-300 hover:border-blue-600 pb-0.5 mx-1 decoration-0">RenewHelper</a>
-                        <span class="text-blue-500 font-bold">${APP_VERSION}</span><span class="mx-2 opacity-30">|</span>DESIGNED BY <span class="font-bold text-slate-600">LOSTFREE</span>
+                        &copy; 2025 <span class="font-bold text-slate-600 mx-1">OLDFish</span>
                     </p>
                 </div>                  
             </div>
@@ -2004,40 +1978,40 @@ const HTML = `<!DOCTYPE html>
                                 <div class="notify-item-row"><span class="notify-label">{{ t('lblEnable') }}</span><el-switch v-model="channelMap.webhook" style="--el-switch-on-color:#2563eb;" @change="toggleChannel('webhook')"></el-switch><el-button size="small" type="primary" link @click="testChannel('webhook')" :loading="testing.webhook" style="margin-left:auto">{{ t('btnTest') }}</el-button></div>
                                 <div class="notify-item-row"><span class="notify-label">{{ t('lblServer') }}</span><el-input v-model="settingsForm.notifyConfig.webhook.url" placeholder="https://..."></el-input></div>
                                 <div class="notify-item-row"><span class="notify-label">{{ t('lblHeaders') }}</span><el-input v-model="settingsForm.notifyConfig.webhook.headers" type="textarea" :rows="2" placeholder='{"Authorization":"Bearer ..."}'></el-input></div>
-                                <div class="notify-item-row"><span class="notify-label">{{ t('lblBody') }}</span><el-input v-model="settingsForm.notifyConfig.webhook.body" type="textarea" :rows="3" placeholder='{"msg_type":"text","content":{"text":"RenewHelper: {title}\n{body}"}}'></el-input></div>
+                                <div class="notify-item-row"><span class="notify-label">{{ t('lblBody') }}</span><el-input v-model="settingsForm.notifyConfig.webhook.body" type="textarea" :rows="3" placeholder='{"msg_type":"text","content":{"text":"OLDFish: {title}\n{body}"}}'></el-input></div>
                             </el-tab-pane>
                         </el-tabs>
                     </div>
 
-					<h4 class="text-xs font-bold text-blue-600 mb-4 mt-8 border-b border-gray-300 pb-2">{{ t('lblIcsTitle') }}</h4>
+                    <h4 class="text-xs font-bold text-blue-600 mb-4 mt-8 border-b border-gray-300 pb-2">{{ t('lblIcsTitle') }}</h4>
 
-					<div class="mt-2">
-						<div class="flex justify-between items-center mb-2">
-							<span class="text-xs font-bold text-gray-500">{{ t('lblIcsUrl') }}</span>
-							<el-button 
-								type="primary" 
-								link 
-								size="small" 
-								@click="resetCalendarToken" 
-								:loading="loading">
-								{{ t('btnResetToken') }}
-							</el-button>
-						</div>
+                    <div class="mt-2">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-gray-500">{{ t('lblIcsUrl') }}</span>
+                            <el-button 
+                                type="primary" 
+                                link 
+                                size="small" 
+                                @click="resetCalendarToken" 
+                                :loading="loading">
+                                {{ t('btnResetToken') }}
+                            </el-button>
+                        </div>
 
-						<div class="flex gap-2 w-full">
-							<el-input 
-								v-model="calendarUrl" 
-								readonly 
-								id="icsUrlInput" 
-								class="flex-1">
-							</el-input>
-							<el-button 
-								class="mecha-btn !rounded-sm" 
-								@click="copyIcsUrl">
-								{{ t('btnCopy') }}
-							</el-button>
-						</div>
-					</div>
+                        <div class="flex gap-2 w-full">
+                            <el-input 
+                                v-model="calendarUrl" 
+                                readonly 
+                                id="icsUrlInput" 
+                                class="flex-1">
+                            </el-input>
+                            <el-button 
+                                class="mecha-btn !rounded-sm" 
+                                @click="copyIcsUrl">
+                                {{ t('btnCopy') }}
+                            </el-button>
+                        </div>
+                    </div>
 
                     <h4 class="text-xs font-bold text-blue-600 mb-4 mt-8 border-b border-gray-300 pb-2 uppercase">{{ t('secData') }}</h4>
                     <div class="flex gap-4">
